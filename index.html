@@ -351,6 +351,18 @@ label.field:has(#pD),label.field:has(#rD){display:none}#st1 .help,#st1 .field:ha
  .tbl.rp.nm td.lo{color:#b3261e!important}
  .nmp .fleg{max-width:185mm;font-size:9px}
 }
+
+.impBox{margin-top:14px;border:2px solid var(--pri);border-radius:16px;padding:14px;background:linear-gradient(180deg,var(--priS),var(--card));box-shadow:0 4px 16px rgba(36,87,214,.18)}
+.impHd{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:16px}
+.impNew{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.8px;padding:3px 8px;border-radius:99px}
+.impGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.impAct{display:flex;flex-direction:column;justify-content:center;text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.impT{font-size:13px;font-weight:700;margin-bottom:10px}
+.impBtn{width:100%;padding:13px 10px;font-size:15px}
+.impSteps{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:center}
+.impSteps li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35}
+.impSteps li>span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+@media(max-width:560px){.impGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="wide">
@@ -376,7 +388,11 @@ label.field:has(#pD),label.field:has(#rD){display:none}#st1 .help,#st1 .field:ha
 <div id="busy" class="mut" style="margin:0 0 6px;font-weight:600"></div>
 <div class="row" id="capBar"><label class="btn" for="fc" style="flex:1">📷 Foto</label><input id="fc" type="file" accept="image/*" capture="environment">
 <button type="button" class="ghost" id="bMan" title="Marcar as respostas à mão, sem foto">✎ À mão</button></div>
-<div class="coordOnly" style="margin-top:12px;border:1.5px dashed var(--bd);border-radius:12px;padding:12px;text-align:center"><div style="font-weight:700;margin-bottom:2px">Ou importe os dados desta turma</div><div class="mut" style="font-size:12.5px;margin-bottom:8px">Em vez de ler as folhas, a coordenação pode importar a planilha enviada pelo professor.</div><label class="btn ghost sm" for="impX" style="padding:8px 12px;font-size:14px;border-radius:9px">📥 Importar planilhas dos professores</label><input id="impX" type="file" accept=".xlsx,.xls,.csv" multiple><div class="mut" style="margin-top:6px;font-size:12px">Aceita o Excel “quadro” (acertos por disciplina, total e nota) ou a planilha com as letras marcadas.</div><div id="impM" class="mut" style="margin-top:6px;font-size:12.5px"></div></div>
+<div id="impBox" class="impBox"><div class="impHd"><span class="impNew">NOVO</span><b>Outro professor corrigiu esta turma?</b></div>
+<div class="impGrid">
+<div class="impAct"><div class="impT">📥 Importe os dados em vez de corrigir folha por folha</div><label class="btn impBtn" for="impX">📥 Importar Excel ou PDF</label><input id="impX" type="file" accept=".xlsx,.xls,.csv,.pdf,application/pdf" multiple><div class="mut" style="margin-top:8px;font-size:12px">Aceita o Excel ou o PDF do quadro. Vale para qualquer turma e os dados aparecem na aba 🔎 Notas.</div><div id="impM" class="mut" style="margin-top:6px;font-size:12.5px"></div></div>
+<ol class="impSteps"><li><span>1</span><div><b>Peça ao colega</b> que corrigiu a turma que abra a aba <b>🔎 Notas</b>.</div></li><li><span>2</span><div>Ele toca em <b>Baixar / compartilhar Excel (ou PDF)</b> e <b>envia o arquivo a você</b> (WhatsApp ou e-mail).</div></li><li><span>3</span><div>Aqui, toque em <b>Importar Excel ou PDF</b> e escolha o arquivo. Pronto: as notas aparecem em <b>🔎 Notas</b>.</div></li></ol>
+</div></div>
 <label class="mut" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="auto" checked> Abrir o espelho (certas e erradas) depois de cada correção</label>
 <div class="help"><b>Dica:</b> fotografe de cima, com a folha inteira, boa luz, sem sombra e com os quadrados pretos visíveis. Depois da leitura, o próximo aluno é selecionado automaticamente.<br><span class="mut">No computador: <span class="kbd">←</span> <span class="kbd">→</span> trocam de aluno e <span class="kbd">1</span> <span class="kbd">2</span> trocam o dia.</span></div>
 <details id="anuBox" class="anub"><summary>🚫 Anular questão <span id="anuSum" class="mut"></span></summary><div class="mut" style="margin:8px 0 6px">Se o professor encontrar erro em uma questão, toque no número dela. A questão deixa de valer para todos os alunos (prova regular e adaptada) e a nota final (de 15) passa a ser calculada só sobre as questões válidas da prova. Toque de novo para desfazer.</div><div id="anuQ"></div></details>
@@ -397,7 +413,7 @@ label.field:has(#pD),label.field:has(#rD){display:none}#st1 .help,#st1 .field:ha
 <div class="info-n" style="margin:4px 0 12px;padding:10px 12px;border-radius:10px;border:1px solid #8886;background:rgba(36,87,214,.10);font-size:13.5px;line-height:1.45">ℹ️ Estes são os gabaritos que o sistema usa para corrigir. Se encontrar alguma letra diferente da prova, avise a coordenação antes de lançar as notas.</div>
 <label class="field">Turma / bloco<select id="gT"></select></label><div style="margin:10px 0"><button type="button" class="big" id="gPdf">📄 Baixar / compartilhar PDF dos gabaritos</button><button type="button" class="big" id="gXls" style="margin-top:8px">📊 Baixar / compartilhar Excel dos gabaritos</button><div id="gMsg" class="mut" style="margin-top:6px;text-align:center"></div></div><div id="gOut"></div></section></main>
 <main id="tabN" hidden><section class="step"><div class="sh"><span class="num">🔎</span><div><h2>Consultar notas</h2><p class="sub">Acertos e notas dos alunos por turma · prova de 24/11</p></div></div>
-<div class="info-n" style="margin:4px 0 12px;padding:10px 12px;border-radius:10px;border:1px solid #8886;background:rgba(36,87,214,.10);font-size:13.5px;line-height:1.45">ℹ️ <b>Aviso:</b> aqui você vê apenas as notas das provas que <b>você mesmo lançou</b> nesta turma. Alunos cuja prova ainda não foi lançada aparecem como “não lançado”.</div>
+<div class="info-n" style="margin:4px 0 12px;padding:10px 12px;border-radius:10px;border:1px solid #8886;background:rgba(36,87,214,.10);font-size:13.5px;line-height:1.45">ℹ️ Aqui aparecem as notas <b>lançadas por você</b> e também as <b>importadas de Excel ou PDF</b> (marcadas com 📥). Alunos sem prova lançada nem importada aparecem como “não lançado”.</div>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><label class="field" style="flex:1;min-width:140px">Turma<select id="nT"></select></label><label class="field" style="flex:2;min-width:180px">Buscar aluno<input type="text" id="nQ" placeholder="Digite o nome…"></label></div>
 <div style="margin:10px 0"><button type="button" class="big" id="nPdf">📄 Baixar / compartilhar PDF do quadro</button><button type="button" class="big" id="nXls" style="margin-top:8px">📊 Baixar / compartilhar Excel do quadro</button><div id="nMsg" class="mut" style="margin-top:6px;text-align:center"></div></div><div id="nOut"></div></section></main>
 <main id="tabP" hidden>
@@ -1494,11 +1510,11 @@ function renderNotas(){
  const ks=turmas(),sT=g("nT"),v=ks.includes(sT.value)?sT.value:(ks.includes(cur)?cur:(ks[0]||""));
  sT.innerHTML=ks.map(x=>`<option value="${x}"${x===v?" selected":""}>${x}</option>`).join("");
  if(!v){g("nOut").innerHTML='<div class="empty">Nenhuma turma carregada.</div>';return}
- const D=dadosTurma(v),q=k(g("nQ").value.trim()),rows=D.all.filter(x=>!q||k(x.a.nome).includes(q));
- let h=`<div class="mut" style="margin:8px 0">${D.lidos} de ${D.all.length} alunos com prova lançada`+(D.lidos?` · média de acertos ${fmt(D.mA)} de ${NV(1)} · média da nota ${fmt(D.mN)} de ${VALOR}`:"")+`</div>`;
+ const D=dadosTurma(v),q=k(g("nQ").value.trim()),rows=D.all.filter(x=>!q||k(x.a.nome).includes(q)),nImp=D.all.filter(x=>x.s&&x.s.d[1]&&store[v].folhas[1].some(y=>y.ai===x.i&&!y.erro&&y.arq==="planilha")).length;
+ let h=`<div class="mut" style="margin:8px 0">${D.lidos} de ${D.all.length} alunos com prova lançada`+(nImp?` (${nImp} importada(s) de planilha)`:"")+(D.lidos?` · média de acertos ${fmt(D.mA)} de ${NV(1)} · média da nota ${fmt(D.mN)} de ${VALOR}`:"")+`</div>`;
  h+='<div style="overflow-x:auto"><table class="nt"><thead><tr><th>Aluno</th><th>Prova</th>'+DISC[1].map(z=>`<th>${z[0]}</th>`).join("")+`<th>Acertos</th><th>Nota</th></tr></thead><tbody>`;
- for(const x of rows){const d=x.s&&x.s.d[1];
-  h+=`<tr><td>${esc(x.a.nome)}</td><td class="tp">${x.a.tipo==="adaptada"?"Prova adaptada":"Prova regular"}</td>`+(d?d.disc.map((n,j)=>`<td data-l="${DISC[1][j][0]}">${n}/${DISC[1][j][2]-DISC[1][j][1]+1}</td>`).join("")+`<td class="ac" data-l="Acertos"><b>${d.tot}/${NV(1)}</b></td><td class="ac" data-l="Nota"><b>${fmt(d.nota)}</b></td>`:`<td colspan="${DISC[1].length+2}" class="mut nl">não lançado</td>`)+"</tr>"}
+ for(const x of rows){const d=x.s&&x.s.d[1],fo=store[v].folhas[1].find(y=>y.ai===x.i&&!y.erro),im=!!(d&&fo&&fo.arq==="planilha");
+  h+=`<tr><td>${esc(x.a.nome)}</td><td class="tp">${x.a.tipo==="adaptada"?"Prova adaptada":"Prova regular"}${im?" · 📥 importada":""}</td>`+(d?d.disc.map((n,j)=>`<td data-l="${DISC[1][j][0]}">${n}/${DISC[1][j][2]-DISC[1][j][1]+1}</td>`).join("")+`<td class="ac" data-l="Acertos"><b>${d.tot}/${NV(1)}</b></td><td class="ac" data-l="Nota"><b>${fmt(d.nota)}</b></td>`:`<td colspan="${DISC[1].length+2}" class="mut nl">não lançado</td>`)+"</tr>"}
  g("nOut").innerHTML=h+(rows.length?"":'<tr><td colspan="20" class="mut">Nenhum aluno encontrado.</td></tr>')+"</tbody></table></div>"}
 /* ---------- PDF do quadro ---------- */
 function mkPDF(turma,D){
@@ -1694,7 +1710,7 @@ function baixarTutorial(btn,modo){
 }
 window.baixarTutorial=baixarTutorial;
 function admin(){const ks=[];["6º ABC","6º DEF","7º ABC","7º DE"].forEach(x=>["regular","adaptada"].forEach(t=>ks.push(x+"|"+t)));
- g.innerHTML='<div id="gt"><h2>Coordenação</h2><b>Gabaritos</b> (25 letras por linha, formato bloco|modalidade=letras)<textarea id="ag" rows="9">'+ks.map(k=>k+"="+(GAB[k]||"")).join("\n")+'</textarea><b>Importar planilhas dos professores</b> (Excel “quadro” com acertos por disciplina, total e nota; as letras marcadas são opcionais)<br><label class="btn" for="aiF" style="margin:6px 0">📥 Escolher planilhas…</label><input id="aiF" type="file" accept=".xlsx,.xls,.csv" multiple><div id="aiM" style="margin-bottom:8px"></div><b>Tutorial do corretor</b><br><button id="atu" type="button" style="margin:6px 0 12px">🖼️ Baixar tutorial em imagem (PNG)</button><br><b>Novo código da coordenação</b> (opcional)<input id="an"><button id="as">Salvar</button><button id="ao">Abrir o corretor</button><div id="am"></div></div>';
+ g.innerHTML='<div id="gt"><h2>Coordenação</h2><b>Gabaritos</b> (25 letras por linha, formato bloco|modalidade=letras)<textarea id="ag" rows="9">'+ks.map(k=>k+"="+(GAB[k]||"")).join("\n")+'</textarea><b>Importar planilhas dos professores</b> (Excel “quadro” com acertos por disciplina, total e nota; as letras marcadas são opcionais)<br><label class="btn" for="aiF" style="margin:6px 0">📥 Escolher planilhas…</label><input id="aiF" type="file" accept=".xlsx,.xls,.csv,.pdf,application/pdf" multiple><div id="aiM" style="margin-bottom:8px"></div><b>Tutorial do corretor</b><br><button id="atu" type="button" style="margin:6px 0 12px">🖼️ Baixar tutorial em imagem (PNG)</button><br><b>Novo código da coordenação</b> (opcional)<input id="an"><button id="as">Salvar</button><button id="ao">Abrir o corretor</button><div id="am"></div></div>';
  document.getElementById("as").onclick=()=>{document.getElementById("ag").value.split("\n").forEach(l=>{const m=l.split("=");if(m.length<2)return;const v=m[1].toUpperCase().replace(/[^ABCD]/g,"");if(v.length===25)GAB[m[0].trim()]=v});
   const n=document.getElementById("an").value.trim();try{localStorage.setItem("cg_gab2",JSON.stringify(GAB));if(n){localStorage.setItem("cg_adm",n);adm=n}}catch(e){}document.getElementById("am").textContent="Salvo. Linhas sem 25 letras válidas foram ignoradas."};
  document.getElementById("ao").onclick=()=>entrar(null);document.getElementById("atu").onclick=e=>baixarTutorial(e.currentTarget,"png");document.getElementById("aiF").onchange=e=>importarPlanilhas([...e.target.files],document.getElementById("aiM"),e.target)}
@@ -1856,18 +1872,46 @@ window.importarPlanilhas=async function(files,msg,inp){
   if(ex)avs.push(fn+": "+ex+" valor(es) maior(es) que o nº de questões da disciplina foram limitados");
   if(dn)avs.push(fn+": "+dn+" nota(s) diferem do cálculo do sistema (acertos × "+VALOR+" ÷ "+NV(1)+"); vale a do sistema");
   return{S,agg}};
+
+ /* C) PDF do quadro (gerado pela aba Notas): lê o texto posicionado e monta a mesma tabela do Excel */
+ const lerPdf=async fl=>{
+  const u=new Uint8Array(await fl.arrayBuffer());let bin="";for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));
+  const un=t=>t.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g,(_,c)=>c.length>1||/\d/.test(c)?String.fromCharCode(parseInt(c,8)&255):({n:"\n",r:"\r",t:"\t",b:"\b",f:"\f"}[c]||c));
+  const re=/>>\s*stream\r?\n/g,pgs=[];let m;
+  while((m=re.exec(bin))){const st=m.index+m[0].length,en=bin.indexOf("endstream",st);if(en<0)break;
+   const head=bin.slice(Math.max(0,bin.lastIndexOf(" obj",m.index)),m.index);let data=bin.slice(st,en);re.lastIndex=en;
+   if(/FlateDecode/.test(head)){try{const b=new Uint8Array(data.length);for(let i=0;i<b.length;i++)b[i]=data.charCodeAt(i);
+     const ab=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer();
+     const v=new Uint8Array(ab);data="";for(let i=0;i<v.length;i+=32768)data+=String.fromCharCode.apply(null,v.subarray(i,i+32768))}catch(e){continue}}
+   if(!/\bBT\b/.test(data))continue;
+   const it=[];for(const b of data.matchAll(/BT\b([\s\S]*?)\bET/g)){const t=b[1],tm=/(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+(-?[\d.]+)\s+Tm/.exec(t),td=/(-?[\d.]+)\s+(-?[\d.]+)\s+Td/.exec(t);
+    const p=tm?[+tm[5],+tm[6]]:td?[+td[1],+td[2]]:null;if(!p)continue;let txt="";
+    for(const x of t.matchAll(/\(((?:\\[\s\S]|[^\\)])*)\)\s*Tj|\[([\s\S]*?)\]\s*TJ/g)){if(x[1]!==undefined)txt+=un(x[1]);else for(const y of x[2].matchAll(/\(((?:\\[\s\S]|[^\\)])*)\)/g))txt+=un(y[1])}
+    if(txt.trim())it.push({x:p[0],y:p[1],s:txt})}
+   if(it.length)pgs.push(it)}
+  const nD=DISC[1].length,need=3+nD+2,aoa=[["Aluno","Prova",...DISC[1].map(z=>z[0]),"Acertos","Nota"]];let turma="";
+  for(const it of pgs){it.sort((a,b)=>b.y-a.y||a.x-b.x);const L=[];
+   for(const x of it){const l=L[L.length-1];if(l&&Math.abs(l.y-x.y)<2)l.it.push(x);else L.push({y:x.y,it:[x]})}
+   for(const l of L){const tx=l.it.sort((a,b)=>a.x-b.x).map(i=>i.s.trim()),jn=tx.join(" ");
+    const mt=/Turma\s+([67]\s*[º°o]?\s*ano\s*[A-F])\b/i.exec(jn);if(mt&&!turma)turma=tNorm(mt[1]);
+    if(/^\d+$/.test(tx[0])&&tx.length>=need&&/^(regular|adaptada)/i.test(tx[2]))aoa.push(tx.slice(1,need))}}
+  if(aoa.length<2)return null;
+  return lerRes(XLSX.utils.aoa_to_sheet(aoa),turma?"Turma "+turma:"",fl.name,null)};
  for(const fl of files){try{
-  const wb=XLSX.read(await fl.arrayBuffer(),{type:"array"});const rs=[];let L=null,Q=null;
+  const ehPdf=/\.pdf$/i.test(fl.name)||fl.type==="application/pdf",rs=[];
+  if(ehPdf){const P=await lerPdf(fl);if(P)rs.push(P)}else{
+  const wb=XLSX.read(await fl.arrayBuffer(),{type:"array"});let L=null,Q=null;
   const sr=wb.SheetNames.find(n=>/^respostas/i.test(n));
   if(sr){L=lerResp(wb.Sheets[sr],fl.name);if(L)rs.push(L)}
   const ord=[...wb.SheetNames.filter(n=>/^(quadro|resumo)/i.test(n)),...wb.SheetNames.filter(n=>!/^(quadro|resumo|respostas)/i.test(n))];
   for(const n of ord){Q=lerRes(wb.Sheets[n],n,fl.name,L&&L.has);if(Q){rs.push(Q);break}}
-  if(!rs.length){ign.push(fl.name+" (formato não reconhecido: preciso de uma coluna com o nome do aluno e de acertos por disciplina, acertos total ou nota)");continue}
+  }
+  if(!rs.length){ign.push(fl.name+(ehPdf?" (PDF não reconhecido: use o PDF do quadro baixado na aba Notas deste aplicativo)":" (formato não reconhecido: preciso de uma coluna com o nome do aluno e de acertos por disciplina, acertos total ou nota)"));continue}
   let ok=false;for(const res of rs)if(Object.keys(res.S).length){const r=mesclar({store:res.S});ok=true;R.agg+=res.agg;for(const k in r)R[k]+=r[k]}
   if(ok)R.arq++;
  }catch(e){ign.push(fl.name+" (arquivo inválido)")}}
  if(R.arq)salvarAgora();
- msg.innerHTML=(R.arq?"<b class=\"ok\">✓ "+R.arq+" planilha(s) importada(s)</b> · "+R.turmas+" turma(s) nova(s) · "+R.alunos+" aluno(s) novo(s) · "+R.novas+" folha(s) nova(s) · "+R.melhoradas+" atualizada(s)"+(R.agg?"<br><span class=\"mut\">"+R.agg+" aluno(s) importado(s) só com acertos (sem as letras marcadas): valem para notas e relatórios por disciplina, mas não para análise por questão.</span>":""):"Nada foi importado.")+(avs.length?"<br><span class=\"mut\">Avisos: "+avs.join("; ")+"</span>":"")+(ign.length?"<br><span style=\"color:#f87171\">Ignorado: "+ign.join("; ")+"</span>":"");
+ msg.innerHTML=(R.arq?"<b class=\"ok\">✓ "+R.arq+" arquivo(s) importado(s)</b> · "+R.turmas+" turma(s) nova(s) · "+R.alunos+" aluno(s) novo(s) · "+R.novas+" folha(s) nova(s) · "+R.melhoradas+" atualizada(s)"+(R.agg?"<br><span class=\"mut\">"+R.agg+" aluno(s) importado(s) só com acertos (sem as letras marcadas): valem para notas e relatórios por disciplina, mas não para análise por questão.</span>":""):"Nada foi importado.")+(avs.length?"<br><span class=\"mut\">Avisos: "+avs.join("; ")+"</span>":"")+(ign.length?"<br><span style=\"color:#f87171\">Ignorado: "+ign.join("; ")+"</span>":"");
  if(inp)inp.value=""};
 document.getElementById("impX").onchange=e=>importarPlanilhas([...e.target.files],document.getElementById("impM"),e.target);
 </script>
